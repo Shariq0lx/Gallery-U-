@@ -1,4 +1,4 @@
-name: Build Gallery U APK
+name: Build Gallery U v2 APK
 
 on:
   push:
@@ -12,8 +12,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Gallery U Project
-        run: unzip -o gallery-u.zip
+      - name: Unzip Gallery U v2 Project
+        run: unzip -o gallery-u-v2.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -27,17 +27,17 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Optimized Release APK
-        working-directory: gallery-u
+        working-directory: gallery-u-v2
         run: gradle assembleRelease --stacktrace
 
-      - name: Prepare GalleryU.apk
+      - name: Prepare GalleryU-v2.apk
         run: |
           mkdir -p dist
-          cp gallery-u/app/build/outputs/apk/release/*.apk dist/GalleryU.apk
+          cp gallery-u-v2/app/build/outputs/apk/release/*.apk dist/GalleryU-v2.apk
 
-      - name: Upload Gallery U APK
+      - name: Upload Gallery U v2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gallery-U-APK
-          path: dist/GalleryU.apk
+          name: Gallery-U-v2-APK
+          path: dist/GalleryU-v2.apk
           retention-days: 30
