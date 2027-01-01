@@ -1,4 +1,4 @@
-name: Build Gallery U v3 APK
+name: Build Gallery U v4 APK
 
 on:
   push:
@@ -12,8 +12,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Gallery U v3 Project
-        run: unzip -o gallery-u-v3.zip
+      - name: Unzip Gallery U v4 Project
+        run: unzip -o gallery-u-v4.zip
+
+      - name: Download FaceNet TFLite Model
+        run: |
+          mkdir -p gallery-u-v4/app/src/main/assets
+          curl -fsSL -o gallery-u-v4/app/src/main/assets/mobilefacenet.tflite \
+            "https://raw.githubusercontent.com/shubham0204/FaceRecognition_With_FaceNet_Android/master/app/src/main/assets/facenet.tflite" \
+            || echo "Using built-in aligned face embedder fallback"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -27,17 +34,17 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Optimized Release APK
-        working-directory: gallery-u-v3
+        working-directory: gallery-u-v4
         run: gradle assembleRelease --stacktrace
 
-      - name: Prepare GalleryU-v3.apk
+      - name: Prepare GalleryU-v4.apk
         run: |
           mkdir -p dist
-          cp gallery-u-v3/app/build/outputs/apk/release/*.apk dist/GalleryU-v3.apk
+          cp gallery-u-v4/app/build/outputs/apk/release/*.apk dist/GalleryU-v4.apk
 
-      - name: Upload Gallery U v3 APK
+      - name: Upload Gallery U v4 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gallery-U-v3-APK
-          path: dist/GalleryU-v3.apk
+          name: Gallery-U-v4-APK
+          path: dist/GalleryU-v4.apk
           retention-days: 30
