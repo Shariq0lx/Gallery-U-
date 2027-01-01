@@ -12,8 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Gallery U v4 Project
-        run: unzip -o gallery-u-v4.zip
+      - name: Unzip Latest Gallery U v4 Project
+        run: |
+          rm -rf gallery-u-v4
+          ZIP_FILE=$(ls -t gallery-u-v4*.zip | head -n 1)
+          echo "Using ZIP: $ZIP_FILE"
+          unzip -o "$ZIP_FILE"
 
       - name: Download FaceNet TFLite Model
         run: |
