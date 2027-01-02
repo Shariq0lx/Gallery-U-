@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Gallery U v6.2 Project
+      - name: Unzip Fixed Gallery U v6.2 Project
         run: |
           rm -rf gallery-u-v6.2
-          ZIP_FILE=$(ls gallery-u-v6.2*.zip | head -n 1)
+          ZIP_FILE=$(ls gallery-u-v6.2-fix*.zip | head -n 1)
           echo "Using ZIP: $ZIP_FILE"
           unzip -o "$ZIP_FILE"
 
