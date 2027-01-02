@@ -1,4 +1,4 @@
-name: Build Gallery U v6.1 APK
+name: Build Gallery U v6.2 APK
 
 on:
   push:
@@ -12,17 +12,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Gallery U v6.1 Project
+      - name: Unzip Gallery U v6.2 Project
         run: |
-          rm -rf gallery-u-v6.1
-          ZIP_FILE=$(ls gallery-u-v6.1*.zip | head -n 1)
+          rm -rf gallery-u-v6.2
+          ZIP_FILE=$(ls gallery-u-v6.2*.zip | head -n 1)
           echo "Using ZIP: $ZIP_FILE"
           unzip -o "$ZIP_FILE"
 
       - name: Download FaceNet TFLite Model
         run: |
-          mkdir -p gallery-u-v6.1/app/src/main/assets
-          curl -fsSL -o gallery-u-v6.1/app/src/main/assets/mobilefacenet.tflite \
+          mkdir -p gallery-u-v6.2/app/src/main/assets
+          curl -fsSL -o gallery-u-v6.2/app/src/main/assets/mobilefacenet.tflite \
             "https://raw.githubusercontent.com/shubham0204/FaceRecognition_With_FaceNet_Android/master/app/src/main/assets/facenet.tflite" \
             || echo "Using built-in aligned face embedder fallback"
 
@@ -38,17 +38,17 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Optimized Release APK
-        working-directory: gallery-u-v6.1
+        working-directory: gallery-u-v6.2
         run: gradle assembleRelease --stacktrace
 
-      - name: Prepare GalleryU-v6.1.apk
+      - name: Prepare GalleryU-v6.2.apk
         run: |
           mkdir -p dist
-          cp gallery-u-v6.1/app/build/outputs/apk/release/*.apk dist/GalleryU-v6.1.apk
+          cp gallery-u-v6.2/app/build/outputs/apk/release/*.apk dist/GalleryU-v6.2.apk
 
-      - name: Upload Gallery U v6.1 APK
+      - name: Upload Gallery U v6.2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Gallery-U-v6.1-APK
-          path: dist/GalleryU-v6.1.apk
+          name: Gallery-U-v6.2-APK
+          path: dist/GalleryU-v6.2.apk
           retention-days: 30
